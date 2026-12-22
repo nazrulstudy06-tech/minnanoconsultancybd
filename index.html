@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minnano Consultancy BD — Your Dream, Our Responsibility. Japanese language learning and study guidance for Japan.">
+  <title>Minnano Consultancy BD | Your Dream, Our Responsibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="brand-mark">み</span><span><b>MINNANO</b><small>CONSULTANCY BD</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+      <a href="#courses">Courses</a><a href="#gallery">Gallery</a><a href="#stories">Success Stories</a><a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <p class="eyebrow">YOUR BRIDGE TO JAPAN · 日本への架け橋</p>
+    <h1>Make Your Japan<br><em>Dream</em> a Reality.</h1>
+    <p class="hero-copy">Your journey to Japan starts with the right guidance. Explore Japanese language learning, study pathways and opportunities with Minnano Consultancy BD.</p>
+    <div class="actions"><a class="btn primary" href="#registration">Apply for Consultation →</a><a class="btn outline" href="#services">Explore Services</a></div>
+    <p class="tagline">Your Dream, Our Responsibility.</p>
+  </div>
+  <div class="hero-jp" aria-hidden="true">夢</div>
+</section>
+
+<section class="quick-facts"><div class="container facts">
+  <div><b>01</b><span>Personal Guidance</span></div><div><b>02</b><span>Japan-Focused Support</span></div><div><b>03</b><span>Step-by-Step Assistance</span></div>
+</div></section>
+
+<section class="section" id="about"><div class="container split">
+  <div class="japan-art"><div class="sun"></div><div class="gate"><i></i><b></b></div><span>WELCOME TO JAPAN</span></div>
+  <div><p class="kicker">ABOUT MINNANO</p><h2>A trusted first step<br>towards <em>Japan.</em></h2>
+    <p class="muted">Minnano Consultancy BD aims to guide aspiring students and individuals who are interested in Japanese language learning, education and Japan-related opportunities.</p>
+    <p class="muted">We help you understand possible pathways and prepare for the next steps with clear, responsible guidance.</p>
+    <a class="text-link" href="#contact">Talk to our team ↗</a>
+  </div>
+</div></section>
+
+<section class="section soft" id="services"><div class="container">
+  <div class="section-head"><div><p class="kicker">WHAT WE DO</p><h2>Our <em>Services</em></h2></div><p class="muted">Guidance and support to help you plan your next step towards Japan.</p></div>
+  <div class="cards">
+    <article class="card"><span class="card-icon">あ</span><small>01</small><h3>Japanese Language</h3><p>Build your Japanese language foundation and prepare for your next step.</p></article>
+    <article class="card dark-card"><span class="card-icon">🎓</span><small>02</small><h3>Study in Japan</h3><p>Explore study pathways and understand the steps involved in pursuing education in Japan.</p></article>
+    <article class="card"><span class="card-icon">✈</span><small>03</small><h3>Immigration Guidance</h3><p>Understand Japan-related options and documentation requirements for your plans.</p></article>
+  </div>
+  <p class="disclaimer">Eligibility and outcomes depend on individual circumstances and applicable requirements. No admission or visa outcome is guaranteed.</p>
+</div></section>
+
+<section class="section" id="courses"><div class="container">
+  <div class="section-head"><div><p class="kicker">LEARN WITH MINNANO</p><h2>Language <em>Courses</em></h2></div><p class="muted">Explore the course information currently published by our team.</p></div>
+  <div class="cards" id="courseList"><div class="empty-state">Course information will appear here.</div></div>
+</div></section>
+
+<section class="red-band"><div class="container band-inner"><div><p class="kicker light">YOUR FUTURE, YOUR JOURNEY</p><h2>One step today.<br><em>A new horizon tomorrow.</em></h2></div><a class="btn white" href="#registration">Start Your Journey →</a></div></section>
+
+<section class="section" id="gallery"><div class="container">
+  <div class="section-head"><div><p class="kicker">A GLIMPSE OF MINNANO</p><h2>Photo <em>Gallery</em></h2></div><p class="muted">Photos and moments shared by our team.</p></div>
+  <div class="gallery-grid" id="galleryList"><div class="empty-state">Gallery photos will appear here when published by the administrator.</div></div>
+</div></section>
+
+<section class="section soft" id="stories"><div class="container">
+  <div class="section-head"><div><p class="kicker">REAL JOURNEYS</p><h2>Student <em>Stories</em></h2></div><p class="muted">Stories and updates published by Minnano Consultancy BD.</p></div>
+  <div class="cards" id="storyList"><div class="empty-state">Student stories will appear here.</div></div>
+</div></section>
+
+<section class="section registration" id="registration"><div class="container registration-grid">
+  <div><p class="kicker">TAKE THE FIRST STEP</p><h2>Register for a<br><em>Consultation.</em></h2><p class="muted">Share your details and our team can follow up about your Japan-related plans.</p>
+    <div class="office"><b>OUR OFFICE</b><p>House #12 (1st Floor), Road #01,<br>Nikunja-02, Khilkhet, Dhaka-1229</p></div>
+  </div>
+  <form id="studentForm" class="form">
+    <h3>Student Registration</h3>
+    <label for="studentName">Full name *</label><input id="studentName" name="name" required maxlength="100" placeholder="Your full name">
+    <label for="studentPhone">Phone / WhatsApp *</label><input id="studentPhone" name="phone" required maxlength="30" placeholder="+8801XXXXXXXXX">
+    <label for="studentEmail">Email address</label><input id="studentEmail" name="email" type="email" maxlength="150" placeholder="you@example.com">
+    <label for="studentInterest">Interested in *</label><select id="studentInterest" name="interest" required><option value="">Choose one</option><option>Japanese Language</option><option>JLPT N5</option><option>JLPT N4</option><option>Study in Japan</option><option>Immigration Guidance</option><option>Other</option></select>
+    <label for="studentMessage">Message</label><textarea id="studentMessage" name="message" rows="3" maxlength="1500" placeholder="Tell us about your plans"></textarea>
+    <button class="btn primary full" type="submit">Submit Registration →</button>
+    <p class="form-message" id="registrationMessage" role="status" aria-live="polite">Your information will be stored securely when the database is configured.</p>
+  </form>
+</div></section>
+
+<section class="contact-section" id="contact"><div class="container contact-grid">
+  <div><p class="kicker light">LET'S TALK</p><h2>We are here to<br><em>help you.</em></h2><p class="contact-intro">Have questions about Japanese language learning or opportunities in Japan? Contact our team.</p>
+    <div class="contact-line"><span>⌖</span><p><small>OFFICE ADDRESS</small>House #12 (1st Floor), Road #01,<br>Nikunja-02, Khilkhet, Dhaka-1229</p></div>
+    <div class="contact-line"><span>f</span><p><small>FACEBOOK</small><a href="https://www.facebook.com/share/1K1DZT3FR9/" target="_blank" rel="noopener">Minnano Consultancy BD</a></p></div>
+    <a class="btn white" id="whatsappLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+    <p class="small-note">WhatsApp number can be configured in script.js.</p>
+  </div>
+  <div class="contact-side"><h3>Visit our office</h3><p>House #12 (2nd Floor), Road #01, Nikunja-02, Khilkhet, Dhaka-1229</p><a href="https://www.google.com/maps/search/?api=1&query=House+12+Road+1+Nikunja+2+Khilkhet+Dhaka" target="_blank" rel="noopener">Open location in Google Maps ↗</a></div>
+</div></section>
+</main>
+
+<footer><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">み</span><span><b>MINNANO</b><small>CONSULTANCY BD</small></span></a><p>Your Dream, Our Responsibility.</p><small>© <span id="year"></span> Minnano Consultancy BD</small></div></footer>
+
+<!-- Admin area: open with #admin or use the Admin link in the footer -->
+<section class="admin-section" id="admin">
+  <div class="container admin-wrap">
+    <div class="admin-top"><div><p class="kicker">PRIVATE AREA</p><h2>Admin <em>Dashboard</em></h2></div><a href="#home" class="text-link">← Back to website</a></div>
+    <div class="notice" id="setupNotice">Connect your Supabase project and create an admin account to use the dashboard. See SETUP.txt and schema.sql in the download.</div>
+    <div class="login-panel" id="loginPanel">
+      <h3>Administrator Login</h3><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+      <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password">
+      <button class="btn primary full" id="loginBtn">Sign in</button><p id="loginMessage" class="form-message" role="status"></p>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="dashboard-bar"><p id="adminWelcome">Signed in</p><button class="btn outline-dark" id="logoutBtn">Log out</button></div>
+      <div class="stats" id="stats"><div><b id="studentCount">—</b><span>Registrations</span></div><div><b id="courseCount">—</b><span>Courses</span></div><div><b id="storyCount">—</b><span>Stories</span></div></div>
+      <div class="admin-grid">
+        <div class="admin-panel"><h3>Student Registrations</h3><div class="table-scroll"><table><thead><tr><th>Name</th><th>Phone</th><th>Interest</th><th>Date</th><th></th></tr></thead><tbody id="studentsTable"><tr><td colspan="5">No records loaded.</td></tr></tbody></table></div></div>
+        <div class="admin-panel"><h3>Add / Publish Course</h3><form id="courseForm"><label>Course title</label><input name="title" required maxlength="120" placeholder="Japanese Language — N5"><label>Level / category</label><input name="level" maxlength="80" placeholder="JLPT N5"><label>Description</label><textarea name="description" required maxlength="1000" rows="3"></textarea><button class="btn primary full">Publish Course</button></form><div id="adminCourses" class="admin-list"></div></div>
+        <div class="admin-panel"><h3>Add Success Story</h3><form id="storyForm"><label>Student / story title</label><input name="title" required maxlength="120"><label>Story</label><textarea name="content" required maxlength="1500" rows="3"></textarea><label>Image URL (optional)</label><input name="image_url" type="url" placeholder="https://..."><button class="btn primary full">Publish Story</button></form><div id="adminStories" class="admin-list"></div></div>
+        <div class="admin-panel"><h3>Add Gallery Image</h3><form id="galleryForm"><label>Image URL</label><input name="image_url" type="url" required placeholder="https://..."><label>Caption</label><input name="caption" maxlength="120"><button class="btn primary full">Add to Gallery</button></form><div id="adminGallery" class="admin-list"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="admin-shortcut"><a href="#admin">Admin Login</a></div>
+</body>
+</html>

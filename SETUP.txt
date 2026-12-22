@@ -1,0 +1,108 @@
+MINNANO CONSULTANCY BD — FREE DEPLOYMENT SETUP
+================================================
+
+FILES
+-----
+index.html       Main website
+style.css        All styles (kept separate)
+script.js        Website interactions + Supabase connection
+schema.sql       Database tables and Row Level Security policies
+SETUP.txt        This guide
+
+IMPORTANT
+---------
+The website files are ready, but a live database and public URL cannot be
+created from this ZIP alone. You must create the free accounts and connect
+the project. No paid plan or custom domain is required for the starter setup.
+
+STEP 1 — CREATE THE FREE SUPABASE DATABASE
+------------------------------------------
+1. Visit https://supabase.com and create an account.
+2. Create a new project. Choose a project name and a strong database password.
+3. Wait for the project to finish provisioning.
+4. Open SQL Editor in the Supabase dashboard.
+5. Open schema.sql from this ZIP, copy all its contents, paste into SQL Editor,
+   and click Run.
+
+STEP 2 — CREATE THE FIRST ADMIN LOGIN
+-------------------------------------
+1. In Supabase, open Authentication > Users.
+2. Choose Add user / Create new user.
+3. Enter the administrator's own email and a strong password.
+4. Confirm the user if the dashboard asks you to.
+5. Copy the new user's UUID.
+6. Open SQL Editor and run this command, replacing the UUID:
+
+   insert into public.profiles (id, role)
+   values ('PASTE-ADMIN-USER-UUID-HERE', 'admin')
+   on conflict (id) do update set role = 'admin';
+
+Only create admin accounts for trusted staff. Do not share the password.
+
+STEP 3 — CONNECT THE WEBSITE TO SUPABASE
+----------------------------------------
+1. In Supabase, open Project Settings > API (or Connect).
+2. Copy the Project URL.
+3. Copy the anon / publishable public key. It is safe to use in a browser
+   only because the database has Row Level Security policies from schema.sql.
+4. Open script.js in a text editor.
+5. Replace:
+
+   const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+   const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+
+   with your actual Project URL and anon/public key.
+6. To enable the WhatsApp button, set WHATSAPP_NUMBER to the official
+   number using digits only, including country code. Example format:
+   const WHATSAPP_NUMBER = "8801XXXXXXXXX";
+
+NEVER put the Supabase service_role / secret key in script.js or any
+public website file.
+
+STEP 4 — PUBLISH FREE ON NETLIFY
+-------------------------------
+1. Visit https://www.netlify.com and create a free account.
+2. Unzip the website ZIP on your computer.
+3. In Netlify, open Add new site > Deploy manually (or the manual deploy area).
+4. Drag the folder containing index.html, style.css and script.js into the
+   upload area. Keep the three files in the same folder.
+5. Netlify will publish the website and provide an address similar to:
+   https://your-site-name.netlify.app
+6. You can change the site name in Netlify site settings if the name is available.
+
+STEP 5 — TEST
+-------------
+1. Open your Netlify URL in a private/incognito browser window.
+2. Submit a test student registration.
+3. Open your website URL followed by #admin, for example:
+   https://your-site-name.netlify.app/#admin
+4. Sign in with the admin email and password created in Step 2.
+5. Confirm that the test registration appears.
+6. Add a course and a story, then check the public Courses and Student Stories
+   sections on the homepage.
+
+WHAT IS INCLUDED IN THIS STARTER
+--------------------------------
+- Public responsive website.
+- Student registration form stored in Supabase.
+- Admin login using Supabase Auth.
+- Admin dashboard to view/delete student registrations.
+- Add/publish/delete courses.
+- Add/publish/delete student stories.
+- Add/delete gallery image records (image URLs).
+- Public website reads published course and story records.
+- WhatsApp contact link (requires the official number to be added).
+
+CURRENT LIMITATIONS / HONEST NOTES
+----------------------------------
+- This starter stores gallery image URLs; it does not upload image files.
+  A free Supabase Storage bucket and storage policies can be added later.
+- No course payment, online class/video hosting, visa application submission,
+  or automatic email/SMS notifications are included.
+- Student registration data is personal information. Limit admin access,
+  use strong passwords, publish a privacy notice, and only collect information
+  the consultancy genuinely needs. Set an appropriate retention policy.
+- Free plan limits and provider terms can change. Review provider dashboards.
+- Google Fonts, the hero image, and Supabase JS CDN need internet access.
+- The business name, address and social link are editable placeholders based
+  on the information available during drafting. Verify them before launch.
